@@ -23,11 +23,15 @@ button,input,textarea{font:inherit}button{cursor:pointer}.btn{border:1px solid #
 .level-bg{position:absolute;inset:-18px;z-index:0;background-size:cover;background-position:center;filter:blur(var(--card-blur, 3px));opacity:1;transform:scale(1.08);pointer-events:none}
 .level>:not(.level-bg){position:relative;z-index:2}
 
-/* Демон слева сверху + чипы под ним */
-.level-side{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;min-width:72px}
-.level-demon-slot{width:25.7px;height:25.7px;display:flex;align-items:center;justify-content:flex-start}
-.level-demon-slot img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 5px #0008)}
-.gddl-chips{display:flex;gap:6px;align-items:center}
+/* Правый блок: только чипы, если нужно */
+.level-side{display:none}
+
+/* Демон строго в левом верхнем углу карточки */
+.level-demon-slot{position:absolute!important;z-index:6!important;left:10px;top:10px;width:25.7px;height:25.7px;display:flex;align-items:center;justify-content:flex-start}
+.level-demon-slot img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 5px #0008);display:block}
+
+/* Чипы GDDL под демоном */
+.gddl-chips{position:absolute!important;z-index:6!important;left:10px;top:44px;display:flex;gap:6px;align-items:center}
 .gddl-chip{min-width:42px;height:38px;padding:0 8px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#0b1f2a;box-shadow:0 3px 10px #0006;border:1px solid #0003;line-height:1;user-select:none}
 
 .rank-number{width:42px;height:48px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:950;color:var(--ink);text-align:center}
