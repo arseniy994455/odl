@@ -23,9 +23,38 @@ button,input,textarea{font:inherit}button{cursor:pointer}.btn{border:1px solid #
 .level-bg{position:absolute;inset:-18px;z-index:0;background-size:cover;background-position:center;filter:blur(var(--card-blur, 3px));opacity:1;transform:scale(1.08);pointer-events:none}
 .level>:not(.level-bg){position:relative;z-index:2}
 .rank-number{width:42px;height:48px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:950;color:var(--ink);text-align:center}
-.rank-number.top-1,.rank-number.top-2,.rank-number.top-3{font-size:0;text-shadow:0 2px 8px #00132699}
-.rank-number.top-1{color:#ffd700}.rank-number.top-2{color:#dce7f0}.rank-number.top-3{color:#cd7f32}
-.rank-number.top-1::after{content:"🏆1";font-size:25px}.rank-number.top-2::after{content:"🏆2";font-size:25px}.rank-number.top-3::after{content:"🏆3";font-size:25px}
+/* Премиальные медали для первых трёх мест */
+.rank-number.top-1,.rank-number.top-2,.rank-number.top-3{
+  position:relative;
+  width:42px;height:48px;
+  font-size:0;
+  filter:drop-shadow(0 3px 5px #00132699);
+}
+.rank-number.top-1::before,.rank-number.top-2::before,.rank-number.top-3::before{
+  content:"";
+  position:absolute;
+  left:10px;top:2px;
+  width:22px;height:22px;
+  clip-path:polygon(50% 0,61% 8%,75% 4%,82% 17%,96% 25%,92% 40%,100% 50%,92% 61%,96% 75%,82% 82%,75% 96%,61% 92%,50% 100%,39% 92%,25% 96%,18% 82%,4% 75%,8% 61%,0 50%,8% 39%,4% 25%,18% 18%,25% 4%,39% 8%);
+  background:linear-gradient(145deg,var(--medal-light),var(--medal-main) 52%,var(--medal-dark));
+  border:1px solid #ffffff55;
+  box-shadow:inset 0 1px 3px #ffffff99,inset 0 -2px 3px #0005;
+}
+.rank-number.top-1::after,.rank-number.top-2::after,.rank-number.top-3::after{
+  position:absolute;
+  left:10px;top:2px;
+  width:22px;height:22px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:1000;
+  color:var(--number-color);
+  text-shadow:0 1px 1px #ffffff66;
+}
+.rank-number.top-1{--medal-light:#fff2a6;--medal-main:#e7ad24;--medal-dark:#9b5b08;--number-color:#704006}
+.rank-number.top-2{--medal-light:#ffffff;--medal-main:#aebdca;--medal-dark:#65798b;--number-color:#405364}
+.rank-number.top-3{--medal-light:#ffd0a0;--medal-main:#bd7138;--medal-dark:#713b20;--number-color:#542b17}
+.rank-number.top-1::after{content:"1"}.rank-number.top-2::after{content:"2"}.rank-number.top-3::after{content:"3"}
+.rank-number.top-1,.rank-number.top-2,.rank-number.top-3{background:linear-gradient(180deg,transparent 55%,#ffffff0a 56%,transparent 100%)}
+.rank-number.top-1::marker,.rank-number.top-2::marker,.rank-number.top-3::marker{content:""}
 .rank{width:80px;height:76px;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#d6f7fa22;border:1px solid #b6f7fa33}.rank img{width:100%;height:100%;object-fit:cover}
 .level-name{font-size:21px;font-weight:850;overflow-wrap:anywhere;color:var(--ink)}.level-title-button{border:0;background:none;padding:0;color:inherit;font-weight:850;text-align:left;font-size:inherit}.level-title-button:hover{text-decoration:underline;text-decoration-color:var(--cyan)}
 .level-author,.level-date{margin-top:6px;font-size:13px;color:var(--muted)}.level-score{margin-top:7px;color:var(--cyan);font-weight:800}.actions{display:none;gap:7px;flex-wrap:wrap}.admin-mode .actions{display:flex}
