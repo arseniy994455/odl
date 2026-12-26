@@ -19,9 +19,11 @@ button,input,textarea{font:inherit}button{cursor:pointer}.btn{border:1px solid #
 .list-card{background:var(--glass);border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:var(--shadow);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}.list-card-main{min-width:0;flex:1}.list-card h3{margin:0 0 7px;color:var(--ink);overflow-wrap:anywhere}.list-card p{margin:0;color:var(--muted);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .list-actions{display:none;gap:7px;flex-wrap:wrap;margin-top:12px}.admin-mode .list-actions{display:flex}
 .levels{display:flex;flex-direction:column;gap:13px;padding-bottom:55px}
-.level{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:42px 80px minmax(0,1fr) auto;align-items:center;gap:14px;padding:13px;background:var(--glass);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);min-width:0}
-.level-bg{position:absolute;inset:-10px;z-index:-2;background-size:cover;background-position:center;filter:blur(13px);opacity:.43;transform:scale(1.06)}
-.level:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#06243ddc,#082d49c9 55%,#06243dd9)}
+.level{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:42px 80px minmax(0,1fr) auto;align-items:center;gap:14px;padding:13px;background:#092e4b88;border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);min-width:0}
+/* Фоновая картинка находится ВНУТРИ карточки, но позади её содержимого. */
+.level-bg{position:absolute;inset:-18px;z-index:0;background-size:cover;background-position:center;filter:blur(9px);opacity:.82;transform:scale(1.08);pointer-events:none}
+.level:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#06243d66,#082d4966 55%,#06243d70);pointer-events:none}
+.level>:not(.level-bg){position:relative;z-index:2}
 .rank-number{font-size:20px;font-weight:950;color:var(--ink);text-align:center}.rank{width:80px;height:76px;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#d6f7fa22;border:1px solid #b6f7fa33}.rank img{width:100%;height:100%;object-fit:cover}
 .level-name{font-size:21px;font-weight:850;overflow-wrap:anywhere;color:var(--ink)}.level-title-button{border:0;background:none;padding:0;color:inherit;font-weight:850;text-align:left;font-size:inherit}.level-title-button:hover{text-decoration:underline;text-decoration-color:var(--cyan)}
 .level-author,.level-date{margin-top:6px;font-size:13px;color:var(--muted)}.level-score{margin-top:7px;color:var(--cyan);font-weight:800}.actions{display:none;gap:7px;flex-wrap:wrap}.admin-mode .actions{display:flex}
