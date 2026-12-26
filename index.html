@@ -23,15 +23,13 @@ button,input,textarea{font:inherit}button{cursor:pointer}.btn{border:1px solid #
 .level-bg{position:absolute;inset:-18px;z-index:0;background-size:cover;background-position:center;filter:blur(var(--card-blur, 3px));opacity:1;transform:scale(1.08);pointer-events:none}
 .level>:not(.level-bg){position:relative;z-index:2}
 
-/* Правый блок: только чипы, если нужно */
+/* Правый блок: демон сверху справа + чипы под ним */
 .level-side{display:none}
 
-/* Демон строго в левом верхнем углу карточки */
-.level-demon-slot{position:absolute!important;z-index:6!important;left:10px;top:10px;width:25.7px;height:25.7px;display:flex;align-items:center;justify-content:flex-start}
+.level-demon-slot{position:absolute!important;z-index:6!important;right:10px;top:10px;width:25.7px;height:25.7px;display:flex;align-items:center;justify-content:flex-end}
 .level-demon-slot img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 5px #0008);display:block}
 
-/* Чипы GDDL под демоном */
-.gddl-chips{position:absolute!important;z-index:6!important;left:10px;top:44px;display:flex;gap:6px;align-items:center}
+.gddl-chips{position:absolute!important;z-index:6!important;right:10px;top:44px;display:flex;gap:6px;align-items:center;justify-content:flex-end}
 .gddl-chip{min-width:42px;height:38px;padding:0 8px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#0b1f2a;box-shadow:0 3px 10px #0006;border:1px solid #0003;line-height:1;user-select:none}
 
 .rank-number{width:42px;height:48px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:950;color:var(--ink);text-align:center}
@@ -62,7 +60,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}.btn{border:1px solid #
 
 <div class="field"><label>Обложка уровня</label><div class="upload-box"><input type="file" id="coverFile" accept="image/png,image/jpeg,image/webp" onchange="previewFile('coverFile','levelPreview','levelPreviewImg')"><div class="preview" id="levelPreview"><img id="levelPreviewImg" alt="Предпросмотр"></div></div></div>
 <div class="field"><label>Картинка-фон именно этой карточки (будет размыта)</label><div class="upload-box"><input type="file" id="cardBgFile" accept="image/png,image/jpeg,image/webp" onchange="previewFile('cardBgFile','cardBgPreview','cardBgPreviewImg')"><div class="preview" id="cardBgPreview"><img id="cardBgPreviewImg" alt="Предпросмотр"></div></div><div class="hint">Можно загрузить отдельную картинку для фона карточки уровня.</div></div>
-<div class="field"><label>Значок сложности демона (PNG)</label><div class="upload-box"><input type="file" id="demonIconFile" accept="image/png" onchange="previewFile('demonIconFile','demonIconPreview','demonIconPreviewImg')"><div class="preview" id="demonIconPreview"><img id="demonIconPreviewImg" alt="Предпросмотр значка сложности"></div></div><div class="hint">Например, Easy Demon или Medium Demon. Значок будет показан в левом верхнем углу карточки.</div></div>
+<div class="field"><label>Значок сложности демона (PNG)</label><div class="upload-box"><input type="file" id="demonIconFile" accept="image/png" onchange="previewFile('demonIconFile','demonIconPreview','demonIconPreviewImg')"><div class="preview" id="demonIconPreview"><img id="demonIconPreviewImg" alt="Предпросмотр значка сложности"></div></div><div class="hint">Например, Easy Demon или Medium Demon. Значок будет показан в правом верхнем углу карточки.</div></div>
 
 <div class="modal-actions"><button class="btn" onclick="closeModal('levelModal')">Отмена</button><button class="btn primary" id="saveLevelButton" onclick="saveLevel()">Сохранить</button></div></div></div>
 <div class="modal-bg" id="settingsModal"><div class="modal"><h2>Настройки сайта</h2><div class="field"><label>Размытие фона карточек: <strong id="cardBlurValue">3 px</strong></label><input id="cardBlurSlider" type="range" min="0" max="12" step="0.5" value="3" oninput="previewCardBlur(this.value)"><div class="hint">0 px — без размытия, 12 px — сильное размытие. Настройка применяется ко всем карточкам и видна всем посетителям после сохранения.</div></div><div class="field"><label>PNG-фон всего сайта</label><div class="upload-box"><input type="file" id="siteBgFile" accept="image/png" onchange="previewFile('siteBgFile','siteBgPreview','siteBgPreviewImg')"><div class="preview" id="siteBgPreview"><img id="siteBgPreviewImg" alt="Предпросмотр фона"></div></div><div class="hint">PNG будет виден всем посетителям. Лучше использовать широкую картинку.</div></div><div class="modal-actions"><button class="btn danger" onclick="removeSiteBg()">Убрать фон</button><button class="btn" onclick="closeModal('settingsModal')">Отмена</button><button class="btn primary" id="saveBgButton" onclick="saveSiteBg()">Сохранить фон</button></div></div></div>
