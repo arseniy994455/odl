@@ -22,7 +22,21 @@ button,input,textarea{font:inherit}button{cursor:pointer}.btn{border:1px solid #
 .level{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:42px 80px minmax(0,1fr) auto;align-items:center;gap:14px;padding:13px;background:transparent;border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);min-width:0}
 .level-bg{position:absolute;inset:-18px;z-index:0;background-size:cover;background-position:center;filter:blur(var(--card-blur, 3px));opacity:1;transform:scale(1.08);pointer-events:none}
 .level>:not(.level-bg){position:relative;z-index:2}
-.level-demon-icon{position:absolute!important;z-index:4!important;right:10px;bottom:10px;width:25.7px;height:25.7px;object-fit:contain;filter:drop-shadow(0 2px 5px #0008);pointer-events:none}
+.level-demon-icon{
+  position:absolute!important;
+  z-index:4!important;
+  right:10px;
+  bottom:10px;
+  width:24px;
+  height:24px;
+  max-width:24px;
+  max-height:24px;
+  object-fit:contain;
+  object-position:center;
+  display:block;
+  filter:drop-shadow(0 2px 5px #0008);
+  pointer-events:none;
+}
 
 .rank-number{width:42px;height:48px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:950;color:var(--ink);text-align:center}
 .rank-number.top-1{color:#f5bd35;text-shadow:0 1px 8px #f5bd3566}
@@ -78,7 +92,7 @@ async function deleteList(id){if(!isAdmin())return toast("Нет доступа.
 async function openList(id){const l=listsCache.find(x=>String(x.id)===String(id));if(!l)return toast("Лист не найден.");currentList=l;listsPage.hidden=true;levelsPage.hidden=false;currentListTitle.textContent=l.name;currentListDescription.textContent=l.description||"";addLevelButton.hidden=!isAdmin();await loadLevels()}
 function backToLists(){currentList=null;levelsPage.hidden=true;listsPage.hidden=false}
 async function loadLevels(){if(!currentList)return;levels.innerHTML='<div class="loading">Загрузка уровней...</div>';const {data,error}=await db.from("levels").select("*").eq("list_id",currentList.id).order("rank",{ascending:true});if(error){levels.innerHTML=`<div class="empty">Не удалось загрузить уровни.<br>${esc(error.message)}</div>`;return}levelsCache=data||[];renderLevels()}
-function renderLevels(){if(!levelsCache.length){levels.innerHTML='<div class="empty">В этом листе пока нет уровней.</div>';return}levels.innerHTML=levelsCache.map(l=>{const cover=l.cover_url?`<img src="${esc(l.cover_url)}" alt="Обложка">`:"",date=l.created_at?`<div class="level-date">Добавлен: ${esc(formatDate(l.created_at))}</div>`:"",actions=isAdmin()?`<div class="actions"><button class="btn" onclick="editLevel('${jsq(l.id)}')">Изменить</button><button class="btn danger" onclick="deleteLevel('${jsq(l.id)}')">Удалить</button></div>`:"";const rank=Number(l.rank);const rankClass=rank===1?"top-1":rank===2?"top-2":rank===3?"top-3":"";const rankLabel=`#${esc(l.rank)}`;const demonIcon=l.demon_icon_url?`<img class="level-demon-icon" src="${esc(l.demon_icon_url)}" alt="Значок сложности демона">`:"";return `<article class="level"><div class="level-bg" ${l.background_url?`style="background-image:url('${esc(l.background_url)}')"`:""}></div>${demonIcon}<div class="rank-number ${rankClass}">${rankLabel}</div><div class="rank">${cover}</div><div><div class="level-name"><button class="level-title-button" onclick="openLevelShowcase('${jsq(l.id)}')">${esc(l.name||"Unnamed")}</button></div><div class="level-author">by ${esc(l.author||"Unknown")}</div>${l.score?`<div class="level-score">${esc(l.score)}</div>`:""}${date}</div>${actions}</article>`}).join("")}
+function renderLevels(){if(!levelsCache.length){levels.innerHTML='<div class="empty">В этом листе пока нет уровней.</div>';return}levels.innerHTML=levelsCache.map(l=>{const cover=l.cover_url?`<img src="${esc(l.cover_url)}" alt="Обложка">`:"",date=l.created_at?`<div class="level-date">Добавлен: ${esc(formatDate(l.created_at))}</div>`:"",actions=isAdmin()?`<div class="actions"><button class="btn" onclick="editLevel('${jsq(l.id)}')">Изменить</button><button class="btn danger" onclick="deleteLevel('${jsq(l.id)}')">Удалить</button></div>`:"";const rank=Number(l.rank);const rankClass=rank===1?"top-1":rank===2?"top-2":rank===3?"top-3":"";const rankLabel=`#${esc(l.rank)}`;const demonIcon=l.demon_icon_url?`<img class="level-demon-icon" src="${esc(l.demon_icon_url)}" alt="Значок сложности демона" loading="lazy">`:"";return `<article class="level"><div class="level-bg" ${l.background_url?`style="background-image:url('${esc(l.background_url)}')"`:""}></div>${demonIcon}<div class="rank-number ${rankClass}">${rankLabel}</div><div class="rank">${cover}</div><div><div class="level-name"><button class="level-title-button" onclick="openLevelShowcase('${jsq(l.id)}')">${esc(l.name||"Unnamed")}</button></div><div class="level-author">by ${esc(l.author||"Unknown")}</div>${l.score?`<div class="level-score">${esc(l.score)}</div>`:""}${date}</div>${actions}</article>`}).join("")}
 function openLevelModal(id=null){if(!isAdmin())return toast("Нет доступа.");const l=id?levelsCache.find(x=>String(x.id)===String(id)):null;levelModalTitle.textContent=l?"Редактировать уровень":"Добавить уровень";editId.value=l?.id||"";levelName.value=l?.name||"";levelAuthor.value=l?.author||"";levelRank.value=l?.rank||(levelsCache.length+1);levelScore.value=l?.score||"";levelShowcase.value=l?.showcase_url||"";coverFile.value="";cardBgFile.value="";demonIconFile.value="";levelPreview.style.display=l?.cover_url?"block":"none";levelPreviewImg.src=l?.cover_url||"";cardBgPreview.style.display=l?.background_url?"block":"none";cardBgPreviewImg.src=l?.background_url||"";demonIconPreview.style.display=l?.demon_icon_url?"block":"none";demonIconPreviewImg.src=l?.demon_icon_url||"";levelModal.classList.add("show")}
 function editLevel(id){openLevelModal(id)}
 function previewFile(input,preview,img){const f=document.getElementById(input).files[0];if(!f)return;if(!["image/jpeg","image/png","image/webp"].includes(f.type))return toast("Используй PNG, JPG или WebP.");if(f.size>10*1024*1024)return toast("Максимальный размер — 10 MB.");const r=new FileReader();r.onload=e=>{document.getElementById(img).src=e.target.result;document.getElementById(preview).style.display="block"};r.readAsDataURL(f)}
